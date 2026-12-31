@@ -1,6 +1,6 @@
 # cassette
 
-Log-structured key-value store in Rust. Named after the bird that caches thousands of seeds each autumn and grows extra hippocampus to remember where they went.
+Log-structured key-value store in Rust. Named after the tape, which records in one direction.
 
 ## Phase 1: Append-only log with in-memory index
 

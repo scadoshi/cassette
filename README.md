@@ -2,7 +2,7 @@
 
 Log-structured key-value store in Rust.
 
-Named after the tape. A cassette records in one direction and you wind back to find what you want. Here every write goes on the end of a log, and an index says where to look when you read it back.
+Named after the tape. A cassette records in one direction and you wind back to find what you want. Here every write goes on the end of a log, and a read works back from the newest.
 
 The sibling project is `steller`, an in-memory Redis-compatible server that covers the other half of how a KV system gets built.
 
