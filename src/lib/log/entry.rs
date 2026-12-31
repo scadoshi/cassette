@@ -48,7 +48,7 @@ impl Entry {
     }
 
     /// Appends the entry to `log` behind the header every record on disk carries: magic
-    /// `CD`, CRC32 of the payload, then the payload's length.
+    /// `CS`, CRC32 of the payload, then the payload's length.
     ///
     /// Writes at the end wherever the cursor stands, and does not sync.
     ///
