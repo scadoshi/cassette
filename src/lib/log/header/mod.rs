@@ -63,6 +63,17 @@ mod tests {
     }
 
     #[test]
+    fn read_next_finds_an_entry_right_after_half_a_marker() {
+        let mut file = tempfile::tempfile().unwrap();
+        file.write_all(b"torn Z").unwrap();
+        let entry = Entry::set("key", "value");
+        file.header_write(&entry).unwrap();
+        file.seek(SeekFrom::Start(0)).unwrap();
+        let result: Entry = file.header_read_next().unwrap().unwrap();
+        assert_eq!(result, entry);
+    }
+
+    #[test]
     fn read_next_returns_none_on_empty_file() {
         let mut file = tempfile::tempfile().unwrap();
         let result: Option<Entry> = file.header_read_next().unwrap();
