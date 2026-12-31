@@ -5,8 +5,8 @@ use std::io::{BufReader, BufWriter};
 use std::net::TcpListener;
 use std::sync::{Arc, Mutex};
 
-use chickadee::log::{DATA_PATH, Log, SSTABLES_PATH, WAL_PATH};
-use chickadee::run::Runner;
+use cassette::log::{DATA_PATH, Log, SSTABLES_PATH, WAL_PATH};
+use cassette::run::Runner;
 
 #[expect(
     clippy::print_stdout,

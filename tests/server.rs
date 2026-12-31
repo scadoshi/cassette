@@ -5,8 +5,8 @@ use std::net::{TcpListener, TcpStream};
 use std::sync::{Arc, Mutex};
 use std::thread;
 
-use chickadee::log::Log;
-use chickadee::run::Runner;
+use cassette::log::Log;
+use cassette::run::Runner;
 
 /// Spawns a server on a random port and returns its address.
 fn start_server() -> std::net::SocketAddr {

@@ -1,4 +1,4 @@
-//! chickadee: a log-structured key-value store. Writes go to a write-ahead log and an
+//! cassette: a log-structured key-value store. Writes go to a write-ahead log and an
 //! in-memory table, which flushes to sorted `SSTable` files that compaction merges.
 
 /// The store: write-ahead log, memtable, `SSTable`s, and the commands that run against them.

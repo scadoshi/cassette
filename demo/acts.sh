@@ -1,6 +1,6 @@
-# Demo acts and tmux layout for chickadee, sourced by run.sh and record.sh.
+# Demo acts and tmux layout for cassette, sourced by run.sh and record.sh.
 #
-# Steller's demo lives on the wire, so it is all clients and protocol. Chickadee's
+# Steller's demo lives on the wire, so it is all clients and protocol. Cassette's
 # lives on disk, so these acts spend most of their time in a hexdump: the whole point
 # of an LSM store is the shape of what it writes down.
 
@@ -35,7 +35,7 @@ build_layout() {
   tmux split-window -v -l 50% -t "$SESSION":0.2
 
   CAP="$SESSION":0.0; MAIN="$SESSION":0.1; A="$SESSION":0.2; B="$SESSION":0.3
-  tmux select-pane -t "$CAP"  -T 'chickadee'
+  tmux select-pane -t "$CAP"  -T 'cassette'
   tmux select-pane -t "$MAIN" -T 'store'
   tmux select-pane -t "$A"    -T 'disk'
   tmux select-pane -t "$B"    -T 'second client'
@@ -89,11 +89,11 @@ cli()    { tmux send-keys -t "$MAIN" './target/debug/cli' Enter; sleep 1.0; }
 seed()   { run_in "$MAIN" "set $1 $2" 0.5; }
 
 act1_cli_basics() {
-  say "This is chickadee. A log-structured key-value store, built from the Bitcask paper up."
+  say "This is cassette. A log-structured key-value store, built from the Bitcask paper up."
   cli
   say "Let's set some keys."
   run_in "$MAIN" 'set city seattle'
-  run_in "$MAIN" 'set bird chickadee'
+  run_in "$MAIN" 'set bird raven'
   say "Read one back."
   run_in "$MAIN" 'get city'
   say "Now let's delete one. Though delete is the wrong word for what happens."
@@ -112,7 +112,7 @@ act2_wal_on_disk() {
   say "Every write hits the log before anything else. Let's go look at it."
   cli
   seed city seattle
-  seed bird chickadee
+  seed bird raven
   say "Two keys in. Now quit, so nothing is left sitting in memory."
   run_in "$MAIN" 'quit' 1.0
   say "Let's read the raw bytes off disk."
@@ -127,7 +127,7 @@ act3_durability() {
   say "Let's prove nothing lives only in memory."
   cli
   seed city seattle
-  seed bird chickadee
+  seed bird raven
   say "Two keys. Now kill the process outright, so the memtable goes with it."
   run_in "$MAIN" 'quit' 1.2
   say "Here is what is actually on disk."
@@ -145,7 +145,7 @@ act4_corruption_recovery() {
   say "Now let's break something on purpose."
   cli
   seed city seattle
-  seed bird chickadee
+  seed bird raven
   run_in "$MAIN" 'quit' 1.0
   say "We flip one byte inside the first value, so its checksum no longer matches."
   run_in "$A" 'python3 demo/corrupt_wal.py' 2.0
@@ -172,7 +172,7 @@ act5_concurrent_clients() {
   run_in "$B" 'set shared from-client-b'
   say "And A sees that too."
   run_in "$A" 'get shared'
-  say "2,254 lines of Rust, 99 tests. github.com/scadoshi/chickadee"
+  say "2,254 lines of Rust, 99 tests. github.com/scadoshi/cassette"
   pause 4
 }
 

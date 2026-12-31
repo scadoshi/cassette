@@ -34,7 +34,7 @@ cleanup() {
 trap cleanup EXIT INT TERM
 
 OUT="${OUT:-demo/out}"
-RAW="/tmp/chickadee-demo-raw.mov"
+RAW="/tmp/cassette-demo-raw.mov"
 DISPLAY_ID="${DISPLAY_ID:-1}"
 SETTLE="${SETTLE:-1.5}"    # seconds of quiet head and tail around each act
 

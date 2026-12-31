@@ -1,10 +1,10 @@
-# chickadee
+# cassette
 
 Log-structured key-value store in Rust.
 
-Named after the bird that does this for a living. A chickadee caches thousands of seeds across its territory each autumn, and grows extra hippocampus to remember where it put them. Write it down, find it again later. That is the whole job.
+Named after the tape. A cassette records in one direction and you wind back to find what you want. Here every write goes on the end of a log, and an index says where to look when you read it back.
 
-The sibling project is `steller`, an in-memory Redis-compatible server. Another bird from the same forest, covering the other half of how a KV system gets built.
+The sibling project is `steller`, an in-memory Redis-compatible server that covers the other half of how a KV system gets built.
 
 ![One byte flipped in the log: the corrupted entry is dropped, later entries survive](demo/demo.gif)
 
@@ -57,12 +57,12 @@ Works identically in the CLI and over TCP.
 
 ## How it works
 
-Chickadee is an LSM-tree (Log-Structured Merge-tree) key-value store.
+Cassette is an LSM-tree (Log-Structured Merge-tree) key-value store.
 
 **Write path**
 - Writes append to a write-ahead log (WAL) and update an in-memory `BTreeMap` (the memtable)
 - Each entry is wrapped in a 10-byte header: `[magic: 2B][crc32: 4B][entry_len: 4B]`
-- Magic bytes (`0x4443`, "CD" in a hex dump) mark entry boundaries for corruption recovery
+- Magic bytes (`0x5343`, "CS" in a hex dump) mark entry boundaries for corruption recovery
 - CRC32 checksums detect corrupt entries; the reader scans byte-by-byte past bad data
 - `sync_all()` is called after every write for durability
 - When the memtable exceeds 4MB, it is flushed to a new numbered SSTable file

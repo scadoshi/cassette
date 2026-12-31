@@ -4,9 +4,9 @@
 use std::io;
 use std::sync::{Arc, Mutex};
 
-use chickadee::log::{DATA_PATH, Log, SSTABLES_PATH, WAL_PATH};
-use chickadee::run::Runner;
-use chickadee::tui;
+use cassette::log::{DATA_PATH, Log, SSTABLES_PATH, WAL_PATH};
+use cassette::run::Runner;
+use cassette::tui;
 
 fn repl() -> anyhow::Result<()> {
     tui::welcome();

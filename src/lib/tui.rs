@@ -5,7 +5,7 @@ const HR_WIDTH: usize = 36;
 /// Prints the banner and command list.
 #[expect(clippy::print_stdout, reason = "the banner is the CLI's own output")]
 pub fn welcome() {
-    println!("Welcome to chickadee");
+    println!("Welcome to cassette");
     println!("Try the following commands");
     hr();
     println!("{}", command_hint());

@@ -49,7 +49,7 @@ SSTable file layout:
 
 Entry header format:
 ```
-[magic: 2 bytes (0x4E48 "NH")][crc32: 4 bytes][entry_len: 4 bytes][wincode-serialized Entry]
+[magic: 2 bytes (0x5343 "CS")][crc32: 4 bytes][entry_len: 4 bytes][wincode-serialized Entry]
 ```
 
 Key files:

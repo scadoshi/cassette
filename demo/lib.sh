@@ -5,11 +5,11 @@
 # pauses are long enough to follow. Timings are env-tunable so a take can be redone
 # faster or slower without editing the acts.
 
-SESSION="${SESSION:-chickadee-demo}"
+SESSION="${SESSION:-cassette-demo}"
 TYPE_DELAY="${TYPE_DELAY:-0.045}"  # seconds between keystrokes
 BEAT="${BEAT:-1.3}"                # pause after a command's output lands
 ACT_GAP="${ACT_GAP:-2.2}"          # pause between acts
-CAPTION_FILE="${CAPTION_FILE:-/tmp/chickadee-demo-caption}"
+CAPTION_FILE="${CAPTION_FILE:-/tmp/cassette-demo-caption}"
 
 pause() { sleep "${1:-$ACT_GAP}"; }
 

@@ -1,4 +1,4 @@
-# chickadee
+# cassette
 
 Log-structured key-value store in Rust. Named after the bird that caches thousands of seeds each autumn and grows extra hippocampus to remember where they went.
 

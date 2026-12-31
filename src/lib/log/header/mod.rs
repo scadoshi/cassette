@@ -8,10 +8,10 @@ pub(super) const HEADER_LEN: usize = 10;
 /// Magic bytes written at the start of every entry, used to locate entry boundaries.
 ///
 /// Serialized little-endian, so the literal is byte-swapped relative to what lands on
-/// disk: 0x4443 writes `[0x43, 0x44]`, which is "CD" in a hex dump. That readability is
+/// disk: 0x5343 writes `[0x43, 0x53]`, which is "CS" in a hex dump. That readability is
 /// the whole point of a magic number, since it is what lets you eyeball entry boundaries
 /// in a corrupt file.
-pub(super) const MAGIC: u16 = 0x4443;
+pub(super) const MAGIC: u16 = 0x5343;
 
 #[cfg(test)]
 mod tests {

@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Runs the chickadee demo in a tmux session you attach to yourself.
+# Runs the cassette demo in a tmux session you attach to yourself.
 #
 #   ./demo/run.sh                   full run
 #   ./demo/run.sh 4                 just act 4 (corruption recovery)
 #   TYPE_DELAY=0.02 ./demo/run.sh   faster rehearsal pass
 #
-# Attach with `tmux attach -t chickadee-demo`. To record as well, use demo/record.sh.
+# Attach with `tmux attach -t cassette-demo`. To record as well, use demo/record.sh.
 
 set -euo pipefail
 cd "$(dirname "$0")/.."
