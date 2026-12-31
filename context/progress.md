@@ -25,7 +25,7 @@
 ## Phase 3 — Binary serialization (COMPLETE)
 
 - [x] Header format: `[magic: 2B][crc32: 4B][entry_len: 4B]` — 10 bytes total
-- [x] Magic bytes: `0x5343` ("CS") as u16 little-endian
+- [x] Magic bytes: `0x5a5a` ("ZZ") as u16 little-endian
 - [x] `HeaderWriter` / `HeaderReader` traits on any `Write+Seek` / `Read+Seek`
 - [x] `CorruptionType` enum — `NotEnoughBytes`, `MagicBytesMismatch`, `ChecksumMismatch`, `ParseError`
 - [x] Corruption recovery — reader scans byte-by-byte past bad data to find next valid entry

@@ -41,7 +41,7 @@ fn table_of(keys: &[&str]) -> SSTable<Cursor<Vec<u8>>> {
 fn a_record_is_magic_checksum_length_then_payload() {
     let bytes = log_of(&[Entry::set("and", "then")]);
     let (header, payload) = bytes.split_at(HEADER_LEN);
-    assert_eq!(&header[..2], b"CS");
+    assert_eq!(&header[..2], b"ZZ");
     assert_eq!(header[2..6], crc32fast::hash(payload).to_le_bytes());
     assert_eq!(
         header[6..],

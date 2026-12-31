@@ -119,7 +119,7 @@ act2_wal_on_disk() {
   run_in "$A" 'xxd data/wal | head -8' 3.0
   say "Ten-byte header per entry: magic, CRC32, length. Then the key and value in the clear."
   pause 2
-  say "And CS at every entry boundary. That is what the reader looks for to find its footing."
+  say "And ZZ at every entry boundary. That is what the reader looks for to find its footing."
   pause 3
 }
 
@@ -151,7 +151,7 @@ act4_corruption_recovery() {
   run_in "$A" 'python3 demo/corrupt_wal.py' 2.0
   say "One byte. Let's restart and see what happens."
   cli
-  say "The reader hits the bad checksum and scans forward to the next CS marker."
+  say "The reader hits the bad checksum and scans forward to the next ZZ marker."
   run_in "$MAIN" 'get city'
   say "The corrupted entry is gone, as it should be."
   run_in "$MAIN" 'get bird'

@@ -7,11 +7,9 @@ pub(crate) mod writer;
 pub(super) const HEADER_LEN: usize = 10;
 /// Magic bytes written at the start of every entry, used to locate entry boundaries.
 ///
-/// Serialized little-endian, so the literal is byte-swapped relative to what lands on
-/// disk: 0x5343 writes `[0x43, 0x53]`, which is "CS" in a hex dump. That readability is
-/// the whole point of a magic number, since it is what lets you eyeball entry boundaries
-/// in a corrupt file.
-pub(super) const MAGIC: u16 = 0x5343;
+/// Reads as "ZZ" in a hex dump, so entry boundaries can be found by eye in a corrupt file.
+/// Both bytes are the same, so byte order does not matter.
+pub(super) const MAGIC: u16 = 0x5a5a;
 
 #[cfg(test)]
 mod tests {
