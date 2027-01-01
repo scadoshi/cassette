@@ -81,6 +81,7 @@ Cassette is an LSM-tree (Log-Structured Merge-tree) key-value store.
 - Every 10 flushes, all SSTables are merged via a k-way merge, using a binary heap to pick the next smallest key
 - Files are processed in sorted key order simultaneously; the newest SSTable wins on duplicate keys
 - Original SSTables are replaced by the compacted output
+- Next phase: leveled compaction, where small levels merge into bigger ones instead of all SSTables merging at once
 
 **Concurrency**
 - The `Log` is wrapped in `Arc<Mutex<Log>>` and shared across connection threads
